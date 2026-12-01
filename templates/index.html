@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Login | Supabase + Flask</title>
+    <!-- Cloud-hosted Font Awesome Icons (No local files required) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="auth-card">
+        <div class="brand-header">
+            <i class="fa-solid fa-shield-halved brand-icon"></i>
+            <h2 id="form-title">Welcome Back</h2>
+            <p id="form-subtitle">Sign in to access your cloud workspace</p>
+        </div>
+
+        <div id="alert-box" class="alert hidden"></div>
+
+        <!-- Logged-in State -->
+        <div id="dashboard-view" class="{{ '' if user else 'hidden' }}">
+            <div class="welcome-banner">
+                <i class="fa-solid fa-circle-check"></i>
+                <p>Signed in as <strong id="logged-user">{{ user or '' }}</strong></p>
+            </div>
+            <button id="logout-btn" class="btn-secondary">
+                <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+            </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="{{ 'hidden' if user else '' }}">
+            <div class="input-group">
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input type="email" id="login-email" placeholder="Email address" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <i class="fa-solid fa-eye toggle-pw" data-target="login-password"></i>
+            </div>
+            <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+            </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden">
+            <div class="input-group">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input type="text" id="reg-name" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-envelope input-icon"></i>
+                <input type="email" id="reg-email" placeholder="Email address" required>
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="reg-password" placeholder="Create Password (min 6 chars)" required>
+                <i class="fa-solid fa-eye toggle-pw" data-target="reg-password"></i>
+            </div>
+            <button type="submit" class="btn-primary">
+                <i class="fa-solid fa-user-plus"></i> Create Account
+            </button>
+        </form>
+
+        <div id="toggle-footer" class="toggle-footer {{ 'hidden' if user else '' }}">
+            <span id="toggle-text">Don't have an account?</span>
+            <a href="#" id="toggle-link">Create one</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
